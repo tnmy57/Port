@@ -1,9 +1,26 @@
 import { Link } from '@tanstack/react-router'
 import { Youtube, Figma, Twitter, Sun, ChevronDown } from 'lucide-react'
+import { useState, useEffect } from 'react'
 
 export default function Header() {
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > 100)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
-    <header className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 w-fit w-full max-w-[850px] px-4">
+    <header 
+      className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 w-fit w-full max-w-[850px] px-4 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        visible 
+          ? 'translate-y-0 opacity-100' 
+          : 'translate-y-[calc(100%+3rem)] opacity-0'
+      }`}
+    >
       <nav className="flex w-full items-center justify-between gap-6 sm:gap-10 rounded-3xl bg-white/60 dark:bg-black/40 px-6 py-3.5 shadow-[0_4px_30px_rgba(0,0,0,0.06)] backdrop-blur-2xl border border-black/[0.06] dark:border-white/[0.08] overflow-x-auto no-scrollbar">
         
         {/* Logo */}

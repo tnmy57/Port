@@ -1,4 +1,4 @@
-import { Twitter, Instagram, Linkedin, Youtube, Figma } from 'lucide-react'
+import { Twitter, Instagram, Linkedin, Youtube, Figma, Sun, Moon } from 'lucide-react'
 
 export function Hero() {
     return (
@@ -42,12 +42,16 @@ export function Hero() {
                             <span className="hidden sm:inline-block w-[3px] h-[3px] bg-[#ff4d4d]/40 rounded-full" />
                             <span className="hidden sm:inline-block">{(new Date()).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
                             <button
-                                className="group relative w-6 h-6 flex items-center justify-center outline-none"
-                                aria-label="Ambient Toggle"
+                                className="group relative flex items-center gap-2 outline-none"
+                                aria-label="Toggle Theme"
                                 onClick={() => document.documentElement.classList.toggle('dark')}
                             >
-                                <div className="absolute inset-0 rounded-full border border-black/10 dark:border-white/20 group-hover:scale-125 group-hover:border-[#ff4d4d]/40 transition-all duration-500" />
-                                <div className="w-1.5 h-1.5 rounded-full bg-black/40 dark:bg-white/40 group-hover:bg-[#ff4d4d] transition-colors duration-300" />
+                                <span className="text-[9px] uppercase tracking-[0.2em] text-black/20 dark:text-white/20 font-medium hidden sm:inline opacity-0 group-hover:opacity-100 transition-opacity duration-300">theme</span>
+                                <div className="relative w-6 h-6 flex items-center justify-center">
+                                    <div className="absolute inset-0 rounded-full border border-black/10 dark:border-white/15 group-hover:scale-110 group-hover:border-[#ff4d4d]/30 transition-all duration-500" />
+                                    <Sun size={11} strokeWidth={1.5} className="text-black/50 dark:text-transparent dark:hidden group-hover:text-[#ff4d4d] transition-colors" />
+                                    <Moon size={11} strokeWidth={1.5} className="text-transparent hidden dark:text-white/50 dark:inline-block group-hover:text-[#ff4d4d] transition-colors" />
+                                </div>
                             </button>
 
                         </div>
@@ -121,17 +125,24 @@ export function Hero() {
                     <div className="lg:col-span-5 flex flex-col gap-12 lg:border-l lg:border-black/[0.04] lg:dark:border-white/[0.04] lg:pl-12 lg:py-2 rise-in" style={{ animationDelay: '250ms' }}>
 
                         {/* Feature 3: The "Current Focus" Glass Card */}
-                        <div className="island-shell rounded-2xl p-6 relative flex flex-col gap-4 group hover:-translate-y-1 transition-transform duration-500 cursor-default">
-                            <div className="flex items-center gap-3">
-                                <span className="relative flex h-2 w-2">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff4d4d] opacity-50"></span>
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff4d4d]"></span>
-                                </span>
-                                <span className="text-[9px] uppercase tracking-[0.2em] text-black/50 dark:text-white/50 font-semibold">Currently Building</span>
+                        <div className="relative rounded-2xl p-[1px] group hover:-translate-y-1 transition-transform duration-500 cursor-default overflow-hidden">
+                            {/* Subtle animated gradient border */}
+                            <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#ff4d4d]/20 via-transparent to-black/5 dark:to-white/5 opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="relative rounded-[15px] bg-white/60 dark:bg-white/[0.04] backdrop-blur-2xl p-6 flex flex-col gap-5">
+                                <div className="flex items-center justify-between">
+                                    <div className="flex items-center gap-3">
+                                        <span className="relative flex h-1.5 w-1.5">
+                                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff4d4d] opacity-40"></span>
+                                            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#ff4d4d]"></span>
+                                        </span>
+                                        <span className="text-[9px] uppercase tracking-[0.3em] text-black/40 dark:text-white/40 font-semibold">Currently Building</span>
+                                    </div>
+                                    <span className="text-[9px] text-black/20 dark:text-white/20 font-mono">2026</span>
+                                </div>
+                                <p className="text-[13px] md:text-sm text-black/60 dark:text-white/60 leading-[1.8] font-light tracking-wide">
+                                    A next-generation data visualization engine mapping complex architectural patterns.
+                                </p>
                             </div>
-                            <p className="text-[13px] md:text-sm text-black/70 dark:text-white/70 font-medium leading-[1.6]">
-                                A next-generation data visualization engine mapping complex architectural patterns.
-                            </p>
                         </div>
 
                         {/* Feature 2: The "Core Pillars" Lockup */}
@@ -141,13 +152,16 @@ export function Hero() {
                             </span>
 
                             {[
-                                "System Architecture",
-                                "Creative Frontend Engineering",
-                                "UI / UX Philosophy"
+                                { label: "Computer Science", hint: "Systems & Algorithms" },
+                                { label: "Mechanical Engineering", hint: "Precision & Structure" },
+                                { label: "Electronics", hint: "Signals & Circuits" }
                             ].map((pillar, idx) => (
-                                <div key={pillar} className="flex items-center gap-5 group">
-                                    <span className="font-serif italic text-black/30 dark:text-white/30 text-[11px] group-hover:text-[#ff4d4d] transition-colors">{`0${idx + 1}`}</span>
-                                    <span className="text-sm text-black/60 dark:text-white/60 font-light tracking-wide group-hover:text-black dark:group-hover:text-white transition-colors">{pillar}</span>
+                                <div key={pillar.label} className="flex items-center gap-5 group">
+                                    <span className="font-serif italic text-black/25 dark:text-white/25 text-[11px] group-hover:text-[#ff4d4d] transition-colors duration-300">{`0${idx + 1}`}</span>
+                                    <div className="flex flex-col">
+                                        <span className="text-sm text-black/60 dark:text-white/60 font-light tracking-wide group-hover:text-black dark:group-hover:text-white transition-colors duration-300">{pillar.label}</span>
+                                        <span className="text-[9px] text-black/25 dark:text-white/25 tracking-widest uppercase font-medium mt-0.5 group-hover:text-[#ff4d4d]/60 transition-colors duration-300">{pillar.hint}</span>
+                                    </div>
                                 </div>
                             ))}
                         </div>
