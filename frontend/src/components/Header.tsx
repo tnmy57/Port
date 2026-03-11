@@ -21,7 +21,7 @@ export default function Header() {
           : 'translate-y-[calc(100%+3rem)] opacity-0'
       }`}
     >
-      <nav className="flex w-full items-center justify-between gap-6 sm:gap-10 rounded-3xl bg-white/60 dark:bg-black/40 px-6 py-3.5 shadow-[0_4px_30px_rgba(0,0,0,0.06)] backdrop-blur-2xl border border-black/[0.06] dark:border-white/[0.08] overflow-x-auto no-scrollbar">
+      <nav className="flex w-full items-center justify-between gap-6 sm:gap-10 rounded-3xl bg-white/85 dark:bg-black/40 px-6 py-3.5 shadow-[0_4px_30px_rgba(0,0,0,0.08)] backdrop-blur-2xl border border-black/10 dark:border-white/[0.08] overflow-x-auto no-scrollbar">
         
         {/* Logo */}
         <Link to="/" className="relative flex items-center pr-2 outline-none shrink-0">
@@ -29,12 +29,12 @@ export default function Header() {
             realvjy
           </span>
           <svg className="absolute bottom-0 left-0 w-[110%]" viewBox="0 0 100 20" preserveAspectRatio="none">
-            <path d="M0 15 Q 40 5 100 12" fill="none" stroke="#ff4d4d" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
+            <path d="M0 15 Q 40 5 100 12" fill="none" stroke="#ff4d4d" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
           </svg>
         </Link>
 
         {/* Navigation Links */}
-        <div className="flex items-center gap-5 sm:gap-7 text-[14px] sm:text-[15px] font-medium text-black/50 dark:text-white/50">
+        <div className="flex items-center gap-5 sm:gap-7 text-[14px] sm:text-[15px] font-medium text-black/70 dark:text-white/50">
           <Link to="/" className="relative outline-none">
             <span className="text-[#ff4d4d] font-semibold">
               timeline
@@ -59,12 +59,12 @@ export default function Header() {
         </div>
 
         {/* Icons right side */}
-        <div className="flex items-center gap-3 sm:gap-4 text-black/35 dark:text-white/35 shrink-0">
+        <div className="flex items-center gap-3 sm:gap-4 text-black/50 dark:text-white/35 shrink-0">
           <a href="https://youtube.com" className="hover:text-black dark:hover:text-white transition-colors hidden sm:block"><Youtube size={18} strokeWidth={1.5} /></a>
           <a href="https://figma.com" className="hover:text-black dark:hover:text-white transition-colors"><Figma size={18} strokeWidth={1.5} /></a>
           <a href="https://twitter.com" className="hover:text-black dark:hover:text-white transition-colors"><Twitter size={18} strokeWidth={1.5} /></a>
           
-          <div className="h-4 w-[1px] bg-black/10 dark:bg-white/10 mx-0.5 sm:mx-1"></div>
+          <div className="h-4 w-[1px] bg-black/15 dark:bg-white/10 mx-0.5 sm:mx-1"></div>
           
           <button className="hover:text-black dark:hover:text-white transition-colors focus:outline-none" aria-label="Toggle theme">
             <Sun size={18} strokeWidth={1.5} />
