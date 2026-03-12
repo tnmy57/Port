@@ -1,4 +1,6 @@
 import { Hero } from '#/components/landing/Hero'
+import { Projects } from '#/components/landing/Projects'
+import { Skillset } from '#/components/landing/Skillset'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({ component: App })
@@ -38,6 +40,8 @@ function App() {
       </div>
 
       <Hero />
+      <Projects />
+      <Skillset />
     </>
   )
 }

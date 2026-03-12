@@ -9,9 +9,20 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as CabinRouteImport } from './routes/cabin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CabinIndexRouteImport } from './routes/cabin/index'
+import { Route as CabinResumeRouteImport } from './routes/cabin/resume'
+import { Route as CabinProjectsRouteImport } from './routes/cabin/projects'
+import { Route as CabinMediaRouteImport } from './routes/cabin/media'
+import { Route as CabinBlogsRouteImport } from './routes/cabin/blogs'
 
+const CabinRoute = CabinRouteImport.update({
+  id: '/cabin',
+  path: '/cabin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -22,35 +33,109 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CabinIndexRoute = CabinIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CabinRoute,
+} as any)
+const CabinResumeRoute = CabinResumeRouteImport.update({
+  id: '/resume',
+  path: '/resume',
+  getParentRoute: () => CabinRoute,
+} as any)
+const CabinProjectsRoute = CabinProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => CabinRoute,
+} as any)
+const CabinMediaRoute = CabinMediaRouteImport.update({
+  id: '/media',
+  path: '/media',
+  getParentRoute: () => CabinRoute,
+} as any)
+const CabinBlogsRoute = CabinBlogsRouteImport.update({
+  id: '/blogs',
+  path: '/blogs',
+  getParentRoute: () => CabinRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cabin': typeof CabinRouteWithChildren
+  '/cabin/blogs': typeof CabinBlogsRoute
+  '/cabin/media': typeof CabinMediaRoute
+  '/cabin/projects': typeof CabinProjectsRoute
+  '/cabin/resume': typeof CabinResumeRoute
+  '/cabin/': typeof CabinIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cabin/blogs': typeof CabinBlogsRoute
+  '/cabin/media': typeof CabinMediaRoute
+  '/cabin/projects': typeof CabinProjectsRoute
+  '/cabin/resume': typeof CabinResumeRoute
+  '/cabin': typeof CabinIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/cabin': typeof CabinRouteWithChildren
+  '/cabin/blogs': typeof CabinBlogsRoute
+  '/cabin/media': typeof CabinMediaRoute
+  '/cabin/projects': typeof CabinProjectsRoute
+  '/cabin/resume': typeof CabinResumeRoute
+  '/cabin/': typeof CabinIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/cabin'
+    | '/cabin/blogs'
+    | '/cabin/media'
+    | '/cabin/projects'
+    | '/cabin/resume'
+    | '/cabin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about'
-  id: '__root__' | '/' | '/about'
+  to:
+    | '/'
+    | '/about'
+    | '/cabin/blogs'
+    | '/cabin/media'
+    | '/cabin/projects'
+    | '/cabin/resume'
+    | '/cabin'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/cabin'
+    | '/cabin/blogs'
+    | '/cabin/media'
+    | '/cabin/projects'
+    | '/cabin/resume'
+    | '/cabin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CabinRoute: typeof CabinRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/cabin': {
+      id: '/cabin'
+      path: '/cabin'
+      fullPath: '/cabin'
+      preLoaderRoute: typeof CabinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -65,12 +150,66 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cabin/': {
+      id: '/cabin/'
+      path: '/'
+      fullPath: '/cabin/'
+      preLoaderRoute: typeof CabinIndexRouteImport
+      parentRoute: typeof CabinRoute
+    }
+    '/cabin/resume': {
+      id: '/cabin/resume'
+      path: '/resume'
+      fullPath: '/cabin/resume'
+      preLoaderRoute: typeof CabinResumeRouteImport
+      parentRoute: typeof CabinRoute
+    }
+    '/cabin/projects': {
+      id: '/cabin/projects'
+      path: '/projects'
+      fullPath: '/cabin/projects'
+      preLoaderRoute: typeof CabinProjectsRouteImport
+      parentRoute: typeof CabinRoute
+    }
+    '/cabin/media': {
+      id: '/cabin/media'
+      path: '/media'
+      fullPath: '/cabin/media'
+      preLoaderRoute: typeof CabinMediaRouteImport
+      parentRoute: typeof CabinRoute
+    }
+    '/cabin/blogs': {
+      id: '/cabin/blogs'
+      path: '/blogs'
+      fullPath: '/cabin/blogs'
+      preLoaderRoute: typeof CabinBlogsRouteImport
+      parentRoute: typeof CabinRoute
+    }
   }
 }
+
+interface CabinRouteChildren {
+  CabinBlogsRoute: typeof CabinBlogsRoute
+  CabinMediaRoute: typeof CabinMediaRoute
+  CabinProjectsRoute: typeof CabinProjectsRoute
+  CabinResumeRoute: typeof CabinResumeRoute
+  CabinIndexRoute: typeof CabinIndexRoute
+}
+
+const CabinRouteChildren: CabinRouteChildren = {
+  CabinBlogsRoute: CabinBlogsRoute,
+  CabinMediaRoute: CabinMediaRoute,
+  CabinProjectsRoute: CabinProjectsRoute,
+  CabinResumeRoute: CabinResumeRoute,
+  CabinIndexRoute: CabinIndexRoute,
+}
+
+const CabinRouteWithChildren = CabinRoute._addFileChildren(CabinRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CabinRoute: CabinRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
