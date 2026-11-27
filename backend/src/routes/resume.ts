@@ -13,7 +13,7 @@ const resumeSchema = z.object({
   email: z.string().email(),
   phone: z.string().optional(),
   location: z.string().optional(),
-  website: z.string().url().optional(),
+  website: z.string().url().or(z.literal("")).optional(),
   summary: z.string().min(1),
   links: z.array(
     z.object({
@@ -54,7 +54,7 @@ const resumeSchema = z.object({
         name: z.string(),
         issuer: z.string(),
         date: z.string(),
-        url: z.string().url().optional(),
+        url: z.string().url().or(z.literal("")).optional(),
       })
     )
     .optional(),

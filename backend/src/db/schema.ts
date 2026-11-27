@@ -14,6 +14,16 @@ import {
 
 export const statusEnum = pgEnum("content_status", ["draft", "published"]);
 
+export const contactMessages = pgTable("contact_messages", {
+  id: serial("id").primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  email: varchar("email", { length: 255 }).notNull(),
+  subject: varchar("subject", { length: 255 }),
+  message: text("message").notNull(),
+  read: boolean("read").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 // ─── Admin Users ───
 
 export const adminUsers = pgTable("admin_users", {

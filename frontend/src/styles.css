@@ -412,3 +412,31 @@ a {
     color: var(--foreground);
   }
 }
+
+/* ─── Marquee Pause & Print Styles ─── */
+
+.marquee-pause:hover .animate-marquee-left,
+.marquee-pause:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  body::before,
+  body::after,
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .island-shell,
+  .feature-card {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    background: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.15) !important;
+  }
+}

@@ -9,18 +9,32 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as CabinRouteImport } from './routes/cabin'
+import { Route as BlogRouteImport } from './routes/blog'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CabinIndexRouteImport } from './routes/cabin/index'
+import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
 import { Route as CabinResumeRouteImport } from './routes/cabin/resume'
 import { Route as CabinProjectsRouteImport } from './routes/cabin/projects'
 import { Route as CabinMediaRouteImport } from './routes/cabin/media'
 import { Route as CabinBlogsRouteImport } from './routes/cabin/blogs'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CabinRoute = CabinRouteImport.update({
   id: '/cabin',
   path: '/cabin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -37,6 +51,11 @@ const CabinIndexRoute = CabinIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => CabinRoute,
+} as any)
+const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ProjectsRoute,
 } as any)
 const CabinResumeRoute = CabinResumeRouteImport.update({
   id: '/resume',
@@ -58,35 +77,52 @@ const CabinBlogsRoute = CabinBlogsRouteImport.update({
   path: '/blogs',
   getParentRoute: () => CabinRoute,
 } as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => BlogRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blog': typeof BlogRouteWithChildren
   '/cabin': typeof CabinRouteWithChildren
+  '/projects': typeof ProjectsRouteWithChildren
+  '/blog/$slug': typeof BlogSlugRoute
   '/cabin/blogs': typeof CabinBlogsRoute
   '/cabin/media': typeof CabinMediaRoute
   '/cabin/projects': typeof CabinProjectsRoute
   '/cabin/resume': typeof CabinResumeRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/cabin/': typeof CabinIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blog': typeof BlogRouteWithChildren
+  '/projects': typeof ProjectsRouteWithChildren
+  '/blog/$slug': typeof BlogSlugRoute
   '/cabin/blogs': typeof CabinBlogsRoute
   '/cabin/media': typeof CabinMediaRoute
   '/cabin/projects': typeof CabinProjectsRoute
   '/cabin/resume': typeof CabinResumeRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/cabin': typeof CabinIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/blog': typeof BlogRouteWithChildren
   '/cabin': typeof CabinRouteWithChildren
+  '/projects': typeof ProjectsRouteWithChildren
+  '/blog/$slug': typeof BlogSlugRoute
   '/cabin/blogs': typeof CabinBlogsRoute
   '/cabin/media': typeof CabinMediaRoute
   '/cabin/projects': typeof CabinProjectsRoute
   '/cabin/resume': typeof CabinResumeRoute
+  '/projects/$slug': typeof ProjectsSlugRoute
   '/cabin/': typeof CabinIndexRoute
 }
 export interface FileRouteTypes {
@@ -94,46 +130,74 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/blog'
     | '/cabin'
+    | '/projects'
+    | '/blog/$slug'
     | '/cabin/blogs'
     | '/cabin/media'
     | '/cabin/projects'
     | '/cabin/resume'
+    | '/projects/$slug'
     | '/cabin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/blog'
+    | '/projects'
+    | '/blog/$slug'
     | '/cabin/blogs'
     | '/cabin/media'
     | '/cabin/projects'
     | '/cabin/resume'
+    | '/projects/$slug'
     | '/cabin'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/blog'
     | '/cabin'
+    | '/projects'
+    | '/blog/$slug'
     | '/cabin/blogs'
     | '/cabin/media'
     | '/cabin/projects'
     | '/cabin/resume'
+    | '/projects/$slug'
     | '/cabin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BlogRoute: typeof BlogRouteWithChildren
   CabinRoute: typeof CabinRouteWithChildren
+  ProjectsRoute: typeof ProjectsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cabin': {
       id: '/cabin'
       path: '/cabin'
       fullPath: '/cabin'
       preLoaderRoute: typeof CabinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -156,6 +220,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/cabin/'
       preLoaderRoute: typeof CabinIndexRouteImport
       parentRoute: typeof CabinRoute
+    }
+    '/projects/$slug': {
+      id: '/projects/$slug'
+      path: '/$slug'
+      fullPath: '/projects/$slug'
+      preLoaderRoute: typeof ProjectsSlugRouteImport
+      parentRoute: typeof ProjectsRoute
     }
     '/cabin/resume': {
       id: '/cabin/resume'
@@ -185,8 +256,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CabinBlogsRouteImport
       parentRoute: typeof CabinRoute
     }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof BlogRoute
+    }
   }
 }
+
+interface BlogRouteChildren {
+  BlogSlugRoute: typeof BlogSlugRoute
+}
+
+const BlogRouteChildren: BlogRouteChildren = {
+  BlogSlugRoute: BlogSlugRoute,
+}
+
+const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 
 interface CabinRouteChildren {
   CabinBlogsRoute: typeof CabinBlogsRoute
@@ -206,10 +294,24 @@ const CabinRouteChildren: CabinRouteChildren = {
 
 const CabinRouteWithChildren = CabinRoute._addFileChildren(CabinRouteChildren)
 
+interface ProjectsRouteChildren {
+  ProjectsSlugRoute: typeof ProjectsSlugRoute
+}
+
+const ProjectsRouteChildren: ProjectsRouteChildren = {
+  ProjectsSlugRoute: ProjectsSlugRoute,
+}
+
+const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
+  ProjectsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BlogRoute: BlogRouteWithChildren,
   CabinRoute: CabinRouteWithChildren,
+  ProjectsRoute: ProjectsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -9,6 +9,7 @@ import projectRoutes from "./routes/projects.js";
 import blogRoutes from "./routes/blogs.js";
 import resumeRoutes from "./routes/resume.js";
 import mediaRoutes from "./routes/media.js";
+import contactRoutes from "./routes/contact.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -40,6 +41,7 @@ app.use("/api/projects", projectRoutes);
 app.use("/api/blogs", blogRoutes);
 app.use("/api/resume", resumeRoutes);
 app.use("/api/media", mediaRoutes);
+app.use("/api/contact", contactRoutes);
 
 // ─── Health Check ───
 
